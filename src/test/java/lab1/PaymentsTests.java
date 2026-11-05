@@ -23,8 +23,8 @@ public class PaymentsTests {
         Account account = new Account("A-1", bd("10000"));
         Order order = new Order("O-1", bd("3000"));
         new OrderPaymentService().payOrder(order, new AccountPayment(account));
-        check("Оплата со счёта уменьшает баланс", eq(account.getBalance(), "7000"));
-        check("Оплата со счёта помечает заказ оплаченным", order.isPaid());
+        check("Оплата со счета уменьшает баланс", eq(account.getBalance(), "7000"));
+        check("Оплата со счета помечает заказ оплаченным", order.isPaid());
     }
 
     @Test
@@ -62,8 +62,8 @@ public class PaymentsTests {
         Account from = new Account("A-1", bd("1000"));
         Account to = new Account("A-2", bd("0"));
         new TransferService().transfer(from, to, bd("400"));
-        check("Платёж: списание со счёта отправителя", eq(from.getBalance(), "600"));
-        check("Платёж: зачисление на счёт получателя", eq(to.getBalance(), "400"));
+        check("Платеж: списание со счета отправителя", eq(from.getBalance(), "600"));
+        check("Платеж: зачисление на счет получателя", eq(to.getBalance(), "400"));
     }
 
     @Test
@@ -71,9 +71,9 @@ public class PaymentsTests {
         Account from = new Account("A-1", bd("1000"));
         Account to = new Account("A-2", bd("0"));
         to.close();
-        expectError("Платёж на аннулированный счёт отклоняется",
+        expectError("Платеж на аннулированный счет отклоняется",
                 () -> new TransferService().transfer(from, to, bd("400")));
-        check("Платёж на аннулированный счёт: списание откатилось", eq(from.getBalance(), "1000"));
+        check("Платеж на аннулированный счет: списание откатилось", eq(from.getBalance(), "1000"));
     }
 
     @Test
@@ -91,7 +91,7 @@ public class PaymentsTests {
         Account account = new Account("A-1", bd("250"));
         new AccountService().cancel(account);
         check("Аннулирование: статус CLOSED", account.getStatus() == AccountStatus.CLOSED);
-        expectError("Операции по аннулированному счёту запрещены", () -> account.deposit(bd("10")));
+        expectError("Операции по аннулированному счету запрещены", () -> account.deposit(bd("10")));
     }
 
     @Test
@@ -107,7 +107,7 @@ public class PaymentsTests {
         CreditCard card = new CreditCard("C-1", bd("1000"));
         card.charge(bd("900"));
         check("Карта в пределах лимита не блокируется", !control(new CreditLimitExceededPolicy()).inspect(admin(), card));
-        check("Карта в пределах лимита остаётся ACTIVE", card.getStatus() == CardStatus.ACTIVE);
+        check("Карта в пределах лимита остается ACTIVE", card.getStatus() == CardStatus.ACTIVE);
     }
 
     //OCP: новое правило блокировки добавлено без изменения CreditControlService
